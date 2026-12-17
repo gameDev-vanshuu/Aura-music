@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# AURA_MANAGED_LAUNCHER
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+SHARE_ROOT="${XDG_DATA_HOME}/aura"
+AURA_CTL="${HOME}/.local/bin/aura-ctl"
+UNINSTALLER="${SHARE_ROOT}/scripts/uninstall.sh"
+
+usage() {
+    cat <<'HELP'
+AURA - Retro Pixel-Art Music Player
+
+Usage:
+  aura                  Launch / toggle AURA
+  aura launch           Start AURA in background
+  aura mini             Mini Player mode
+  aura full             Full Deck mode
+  aura fullscreen       Fullscreen mode
+  aura play-pause       Toggle playback
+  aura next             Next track
+  aura prev             Previous track
+  aura vis              Change visualizer
+  aura theme            Change theme
+  aura status           Show AURA status
+  aura stop             Stop AURA
+  aura uninstall        Uninstall AURA
+  aura --help           Show this help
+HELP
+}
+
+cmd="${1:-toggle}"
+
+case "$cmd" in
+    --help|-h|help)
+        usage
+        ;;
+    uninstall)
+        if [[ ! -x "$UNINSTALLER" ]]; then
+            echo "AURA: Installed uninstaller not found." >&2
+            exit 1
+        fi
+        exec "$UNINSTALLER" "${@:2}"
+        ;;
+    *)
+        if [[ ! -x "$AURA_CTL" ]]; then
+            echo "AURA: Controller not found. Please reinstall AURA." >&2
+            exit 1
+        fi
+        if (( $# == 0 )); then
+            exec "$AURA_CTL" toggle
+        else
+            exec "$AURA_CTL" "$@"
+        fi
+        ;;
+esac

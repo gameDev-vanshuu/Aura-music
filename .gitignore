@@ -1,0 +1,30 @@
+# Compiled binaries
+/bin/aura-audio
+/bin/test_audio_dsp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Backups and temporary files
+*.bak
+*~
+*.tmp
+*.swp
+*.swo
+
+# Build artifacts
+/build/
+/dist/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

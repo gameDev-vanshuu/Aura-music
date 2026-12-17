@@ -1,0 +1,6 @@
+singleton Config 1.0 Config.qml
+singleton Theme 1.0 Theme.qml
+singleton MprisService 1.0 MprisService.qml
+singleton AudioService 1.0 AudioService.qml
+singleton ArtworkService 1.0 ArtworkService.qml
+singleton LyricsService 1.0 LyricsService.qml

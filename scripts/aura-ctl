@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# AURA_MANAGED_LAUNCHER
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+QS_CONFIG_DIR="${XDG_CONFIG_HOME}/quickshell/aura"
+
+export AURA_ROOT="${XDG_DATA_HOME}/aura"
+
+qs_cmd() {
+    if ! command -v qs >/dev/null 2>&1; then
+        echo "AURA: Quickshell (qs) is not installed." >&2
+        return 127
+    fi
+
+    if [[ ! -d "${QS_CONFIG_DIR}" ]]; then
+        echo "AURA: Quickshell profile is missing. Reinstall AURA." >&2
+        return 1
+    fi
+
+    qs -c aura "$@"
+}
+
+usage() {
+    cat <<'HELP'
+aura-ctl - Project AURA controller
+
+Commands:
+  launch        Launch in background
+  run           Run in foreground
+  stop          Stop AURA
+  toggle        Toggle visibility
+  show          Show player
+  hide          Hide player
+  full          Full Deck mode
+  mini          Mini Player mode
+  fullscreen    Fullscreen mode
+  play-pause    Toggle playback
+  next          Next track
+  prev          Previous track
+  vis           Cycle visualizer
+  theme         Cycle theme
+  status        Show status
+  help          Show help
+HELP
+}
+
+cmd="${1:-help}"
+
+case "$cmd" in
+    launch|start)
+        qs_cmd -n -d
+        ;;
+    run)
+        qs_cmd -n
+        ;;
+    stop|kill)
+        qs_cmd kill >/dev/null 2>&1 || true
+        ;;
+    toggle)
+        if ! qs_cmd ipc call aura toggle >/dev/null 2>&1; then
+            qs_cmd -n -d
+        fi
+        ;;
+    show)
+        if ! qs_cmd ipc call aura show >/dev/null 2>&1; then
+            qs_cmd -n -d
+        fi
+        ;;
+    hide)
+        qs_cmd ipc call aura hide
+        ;;
+    full|mini|fullscreen)
+        if ! qs_cmd ipc call aura mode "$cmd" 2>/dev/null; then
+            qs_cmd -n -d
+            sleep 1
+            qs_cmd ipc call aura mode "$cmd"
+        fi
+        ;;
+    play-pause)
+        qs_cmd ipc call aura playPause
+        ;;
+    next)
+        qs_cmd ipc call aura next
+        ;;
+    prev|previous)
+        qs_cmd ipc call aura previous
+        ;;
+    vis|visualizer)
+        qs_cmd ipc call aura cycleVisualizer
+        ;;
+    theme)
+        qs_cmd ipc call aura cycleTheme
+        ;;
+    status)
+        qs_cmd ipc show || echo "AURA is not currently running."
+        ;;
+    help|-h|--help)
+        usage
+        ;;
+    *)
+        echo "Unknown command: $cmd" >&2
+        usage >&2
+        exit 2
+        ;;
+esac
