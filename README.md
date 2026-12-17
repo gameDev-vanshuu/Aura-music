@@ -39,6 +39,52 @@ AURA is a standalone, pixel-art-inspired music player, synced lyrics deck, and r
 
 ---
 
+<!-- AURA-GALLERY-START -->
+## Gallery
+
+### Themes
+
+| Cyberpunk Neon | Vaporwave |
+|---|---|
+| ![Cyberpunk Neon](<images/Cyberpunk Neon.png>) | ![Vaporwave](<images/Vaporwave.png>) |
+
+| Retro Gameboy | Midnight Arcade |
+|---|---|
+| ![Retro Gameboy](<images/Retro Gameboy.png>) | ![Midnight Arcade](<images/Midnight Arcade.png>) |
+
+| Pixel Sunset | Album Art Adaptive |
+|---|---|
+| ![Pixel Sunset](<images/Pixel Sunset.png>) | ![Album Art Adaptive](<images/Album Art Adaptive.png>) |
+
+### Display Modes
+
+| Full Screen View | Floating Mini Player | Mini Player View |
+|---|---|---|
+| ![Fullscreen](<images/Full Screen View.png>) | ![Floating Mini Player](<images/Floating Mini Player.png>) | ![Mini Player](<images/Mini Player view.png>) |
+
+### Visualizers
+
+| Spectrum | Waveform |
+|---|---|
+| ![Spectrum](<images/Spectrun Visualizer.png>) | ![Waveform](<images/Waveform Visualizer.png>) |
+
+| Orbit | Particles |
+|---|---|
+| ![Orbit](<images/Orbit Visualizer.png>) | ![Particles](<images/Particles Visualizer.png>) |
+
+| Dual |
+|---|
+| ![Dual](<images/Dual Visualizer.png>) |
+
+### Synchronized Lyrics
+
+![Lyrics](<images/Lyrics.png>)
+
+### Recently Played
+
+![Recently Played History](<images/Recently Played History.png>)
+<!-- AURA-GALLERY-END -->
+
 ## Project Structure
 
 ```
